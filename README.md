@@ -46,8 +46,17 @@ sudo mkdir -p /var/www/hshoe
 
 ## 备案通过后更新页脚
 
-审核通过拿到真实备案号后，请修改 `index.html` 页脚处的链接文本，例如：
+页脚已同时预留 **ICP 备案号** 和 **公安联网备案号** 两个位置（直接写在静态 HTML 中，便于审核系统抓取）。拿到真实编号后，编辑 `index.html` 的 `<footer class="site-footer">` 区域即可：
 
-```html
-<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备XXXXXXXX号-1</a>
-```
+1. **ICP 备案号**（替换链接文字）：
+   ```html
+   <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备XXXXXXXX号-1</a>
+   ```
+
+2. **公安联网备案号**（替换 `code=` 后的数字编号及链接文字；若从公安联网备案平台下载了图标 `beian.png`，放到本站根目录并取消 `<img>` 注释）：
+   ```html
+   <a class="beian-link beian-police" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002000000" target="_blank" rel="noopener noreferrer">
+     <img src="./beian.png" alt="公安备案图标" width="14" height="14" />
+     粤公网安备 44030002000000号
+   </a>
+   ```
