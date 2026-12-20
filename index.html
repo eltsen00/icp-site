@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行履清记</title>
+  <meta name="description" content="行履清记是个人非商业静态页面，记录日常随笔、阅读札记与步履心得，并提供纯本地运行的常用小工具。" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="行履清记 首页">
+        <span class="brand-mark" aria-hidden="true">行</span>
+        <span class="brand-text">
+          <span class="brand-name">行履清记</span>
+          <span class="brand-sub">hshoe.cn</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#notes">随笔札记</a>
+        <a href="#reference">生活参考</a>
+        <a href="#tools">常用小算</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">个人静态记录 · 非商业用途</p>
+          <h1>行履之间，<br />记录日常与阅读。</h1>
+          <p class="lead">
+            这里是一处简洁的个人记录空间，存放平日的随笔短文、读书札记与日常整理心得，同时附带几个完全在浏览器本地运行的常用小工具。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#notes">阅读随笔</a>
+            <a class="btn btn-secondary" href="#tools">使用小算</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="页面概况">
+          <div class="card-row">
+            <span class="card-label">站点性质</span>
+            <span class="card-value">个人学习与日常记录</span>
+          </div>
+          <div class="card-row">
+            <span class="card-label">内容收录</span>
+            <span class="card-value" id="note-count-label">随笔 5 篇 · 本地工具 4 项</span>
+          </div>
+          <div class="card-row">
+            <span class="card-label">运行方式</span>
+            <span class="card-value">纯静态页面，无后台数据库</span>
+          </div>
+          <div class="card-row">
+            <span class="card-label">最近更新</span>
+            <span class="card-value">2026 年 12 月</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="notes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">NOTES</p>
+            <h2>随笔札记</h2>
+          </div>
+          <div class="filter-group" role="tablist" aria-label="按分类筛选随笔">
+            <button class="filter-btn is-active" type="button" data-category="全部" role="tab" aria-selected="true">全部</button>
+            <button class="filter-btn" type="button" data-category="步履" role="tab" aria-selected="false">步履</button>
+            <button class="filter-btn" type="button" data-category="阅读" role="tab" aria-selected="false">阅读</button>
+            <button class="filter-btn" type="button" data-category="日常" role="tab" aria-selected="false">日常</button>
+          </div>
+        </div>
+
+        <div class="notes-grid" id="notes-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="reference" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">REFERENCE</p>
+            <h2>生活参考</h2>
+          </div>
+          <p class="section-desc">整理自日常体验的几张简明速查表，便于平时随手查阅。</p>
+        </div>
+
+        <div class="ref-grid">
+          <article class="ref-card">
+            <h3>步行距离与步数估算</h3>
+            <p class="ref-note">按成年人常见平均步幅约 0.7 米粗略估算，具体因人而异。</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>里程</th>
+                    <th>约计步数</th>
+                    <th>常速耗时（5 km/h）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1 公里</td>
+                    <td>约 1,430 步</td>
+                    <td>约 12 分钟</td>
+                  </tr>
+                  <tr>
+                    <td>3 公里</td>
+                    <td>约 4,290 步</td>
+                    <td>约 36 分钟</td>
+                  </tr>
+                  <tr>
+                    <td>5 公里</td>
+                    <td>约 7,140 步</td>
+                    <td>约 60 分钟</td>
+                  </tr>
+                  <tr>
+                    <td>8 公里</td>
+                    <td>约 11,430 步</td>
+                    <td>约 96 分钟</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="ref-card">
+            <h3>日常鞋履与织物养护备忘</h3>
+            <p class="ref-note">个人居家整理总结的小方法，适合换季收置前逐条对照。</p>
+            <ul class="check-list">
+              <li><strong>帆布与织物：</strong>先用软毛刷扫除浮尘，再蘸少量温和皂液局部轻刷，阴干通风。</li>
+              <li><strong>光面皮革：</strong>软布拭净后薄涂保养油，置入鞋撑定型，避开阳光直射与潮湿角落。</li>
+              <li><strong>雨天过后：</strong>及时塞入干燥旧纸吸湿，置于通风处自然晾干，切勿贴近热源烘干。</li>
+              <li><strong>换季收纳：</strong>留出少量干燥剂，按常穿频率分区放置，便于下季取用。</li>
+            </ul>
+          </article>
+
+          <article class="ref-card">
+            <h3>书桌与阅读习惯清单</h3>
+            <p class="ref-note">保持桌面清爽与阅读连贯的四个简单原则。</p>
+            <ul class="check-list">
+              <li><strong>只留当下：</strong>桌面常驻一本书、一支笔、一个水杯，其余物品归入抽屉。</li>
+              <li><strong>固定时段：</strong>睡前或晨间预留二十五分钟安静阅读，不追求数量。</li>
+              <li><strong>短摘录：</strong>读完一章后用三句话记下印象最深的一点，胜过长段摘抄。</li>
+              <li><strong>定期回顾：</strong>每月末翻看一次旧笔记，剔除无效内容，保留常看部分。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">UTILITIES</p>
+            <h2>常用小算</h2>
+          </div>
+          <p class="section-desc">所有计算均在浏览器本地完成，不上传、不存储任何数据。</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Tool 1: Pace Calculator -->
+          <article class="tool-card">
+            <h3>配速与步数计算</h3>
+            <p class="tool-desc">输入里程与总耗时，自动得出平均配速、时速与估算步数。</p>
+            <div class="form-row">
+              <label>
+                <span>里程（公里）</span>
+                <input id="pace-km" type="number" min="0.1" step="0.1" value="5" inputmode="decimal" />
+              </label>
+              <label>
+                <span>用时（分钟）</span>
+                <input id="pace-min" type="number" min="0" step="1" value="42" inputmode="numeric" />
+              </label>
+              <label>
+                <span>用时（秒）</span>
+                <input id="pace-sec" type="number" min="0" max="59" step="1" value="30" inputmode="numeric" />
+              </label>
+            </div>
+            <div class="tool-result" id="pace-result" aria-live="polite">
+              <div class="metric">
+                <span class="metric-label">平均配速</span>
+                <strong class="metric-value" id="pace-out-pace">08'30"/km</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">平均时速</span>
+                <strong class="metric-value" id="pace-out-speed">7.06 km/h</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">估算步数</span>
+                <strong class="metric-value" id="pace-out-steps">约 7,143 步</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tool 2: Unit Converter -->
+          <article class="tool-card">
+            <h3>常用单位换算</h3>
+            <p class="tool-desc">支持长度、距离与温度的即时双向换算。</p>
+            <div class="form-row form-row-2">
+              <label>
+                <span>换算类别</span>
+                <select id="unit-type">
+                  <option value="length-cm-in">厘米 ↔ 英寸</option>
+                  <option value="dist-km-mi">公里 ↔ 英里</option>
+                  <option value="length-m-ft">米 ↔ 英尺</option>
+                  <option value="temp-c-f">摄氏度 ℃ ↔ 华氏度 ℉</option>
+                </select>
+              </label>
+              <label>
+                <span>输入数值</span>
+                <input id="unit-input" type="number" step="any" value="10" inputmode="decimal" />
+              </label>
+            </div>
+            <div class="tool-result tool-result-2" id="unit-result" aria-live="polite">
+              <div class="metric">
+                <span class="metric-label" id="unit-label-a">10 厘米 =</span>
+                <strong class="metric-value" id="unit-out-a">3.94 英寸</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label" id="unit-label-b">10 英寸 =</span>
+                <strong class="metric-value" id="unit-out-b">25.40 厘米</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tool 3: Reading Progress -->
+          <article class="tool-card">
+            <h3>阅读进度估算</h3>
+            <p class="tool-desc">记录当前阅读位置，看看还需多少天读完整本书。</p>
+            <div class="form-row">
+              <label>
+                <span>全书总页数</span>
+                <input id="book-total" type="number" min="1" step="1" value="320" inputmode="numeric" />
+              </label>
+              <label>
+                <span>已读页数</span>
+                <input id="book-done" type="number" min="0" step="1" value="112" inputmode="numeric" />
+              </label>
+              <label>
+                <span>每日计划页数</span>
+                <input id="book-daily" type="number" min="1" step="1" value="25" inputmode="numeric" />
+              </label>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="book-progress-bar" style="width: 35%"></div>
+            </div>
+            <div class="tool-result" id="book-result" aria-live="polite">
+              <div class="metric">
+                <span class="metric-label">完成进度</span>
+                <strong class="metric-value" id="book-out-pct">35.0%</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">剩余页数</span>
+                <strong class="metric-value" id="book-out-left">208 页</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">预计还需</span>
+                <strong class="metric-value" id="book-out-days">9 天</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tool 4: Focus Timer -->
+          <article class="tool-card">
+            <h3>专注计时器</h3>
+            <p class="tool-desc">简单的本地倒计时，适合安静阅读或日常专注。</p>
+            <div class="timer-presets" role="group" aria-label="选择计时时长">
+              <button class="preset-btn" type="button" data-minutes="15">15 分钟</button>
+              <button class="preset-btn is-active" type="button" data-minutes="25">25 分钟</button>
+              <button class="preset-btn" type="button" data-minutes="5">休息 5 分钟</button>
+            </div>
+            <div class="timer-display" id="timer-display" aria-live="off">25:00</div>
+            <div class="timer-actions">
+              <button class="btn btn-primary" type="button" id="timer-toggle">开始</button>
+              <button class="btn btn-secondary" type="button" id="timer-reset">重置</button>
+            </div>
+            <p class="timer-status" id="timer-status">就绪 · 倒计时仅在当前标签页运行</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-tinted">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <p class="section-kicker">ABOUT</p>
+            <h2>关于「行履清记」</h2>
+          </div>
+          <div class="about-body">
+            <p>
+              本页面为个人非商业静态网站，域名 <code>hshoe.cn</code>，主要用于个人学习记录、读书札记、步履日常与生活整理心得的归档展示，并附带若干纯前端本地计算工具。
+            </p>
+            <p>
+              站点不提供账号注册、登录、评论留言、在线发布或任何形式的商业交易与广告服务，不收集访客个人信息，不涉及任何前置审批行业内容。
+            </p>
+            <dl class="about-meta">
+              <div>
+                <dt>构建方式</dt>
+                <dd>原生 HTML / CSS / JavaScript</dd>
+              </div>
+              <div>
+                <dt>外部依赖</dt>
+                <dd>无（零第三方脚本与字体请求）</dd>
+              </div>
+              <div>
+                <dt>维护频率</dt>
+                <dd>不定期随生活与阅读更新</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year">2026</span> 行履清记 · hshoe.cn · 个人非商业静态页面</p>
+      <p class="icp-line">
+        <!-- 备案审核通过后，请将下方文本替换为管局下发的真实备案号，例如：粤ICP备XXXXXXXX号-1 -->
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">工信部备案管理系统（备案办理中）</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Reading Modal -->
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <span class="badge" id="dialog-category">随笔</span>
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="关闭文章">×</button>
+      </div>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-meta" id="dialog-meta"></p>
+      <div class="dialog-content" id="dialog-content"></div>
+      <div class="dialog-footer">
+        <button class="btn btn-secondary" type="button" id="dialog-close-bottom">返回列表</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
