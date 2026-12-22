@@ -33,9 +33,11 @@
 python3 -m http.server 8080
 ```
 
-## 后续 Alpine Linux 部署参考（暂未部署）
+## Alpine Linux 部署与运维手册
 
-低配 VPS 推荐使用 `lighttpd` 或 `nginx` 托管静态文件（内存占用仅数 MB）：
+低配 VPS 推荐使用 `nginx`（`worker_processes 1`，内存占用仅数 MB）+ `acme.sh`（DNS-01 证书）托管，完整的自动化部署、证书签发、日常零停机同步、上线清单与避坑说明见：[DEPLOY.md](./DEPLOY.md)。
+
+快速预览示例：
 
 ```sh
 # 以 nginx 为例（Alpine）
