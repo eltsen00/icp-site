@@ -207,10 +207,11 @@ server {
         try_files $uri $uri/ =404;
     }
 
-    # 本站静态资源未带文件名 hash，避免使用 immutable 长缓存导致更新后浏览器读到旧 JS/CSS
+    # 面向低流量个人备案站，默认长缓存以最大化节省带宽与 CPU；
+    # 若未来高频更新无 hash 的 JS/CSS，可改用 expires 1h + must-revalidate 或加 ?v= 版本参数
     location ~* \.(css|js|svg|png|ico)$ {
-        expires 1h;
-        add_header Cache-Control "public, must-revalidate";
+        expires 7d;
+        add_header Cache-Control "public, immutable";
     }
 }
 ```
@@ -240,7 +241,7 @@ tar -czf - index.html styles.css app.js favicon.svg \
   'sudo tar -C /var/www/hshoe -xzf - && sudo chown root:nginx /var/www/hshoe/* && sudo chmod 644 /var/www/hshoe/* && sha256sum /var/www/hshoe/*'
 ```
 
-> 若线上 `nginx` 之前配置了 `expires 7d; add_header Cache-Control "public, immutable";`，建议改为 `expires 1h; add_header Cache-Control "public, must-revalidate";`，或者在 `index.html` 中为 `app.js` / `styles.css` 加上 `?v=YYYYMMDD` 版本参数，防止老访客命中旧缓存。
+> 本配置为省资源默认开启 `expires 7d; add_header Cache-Control "public, immutable";`。若某次修复 JS/CSS Bug 后希望老访客立刻生效，可按需在 `index.html` 中给 `app.js` / `styles.css` 加 `?v=YYYYMMDD` 参数或强刷浏览器。
 
 ---
 
@@ -283,7 +284,7 @@ free -h && df -Th /
 
 ## 八、避坑速查表
 
-1. **`immutable` 长缓存坑**：本站 `app.js` 与 `styles.css` 文件名不带哈希；若 `nginx` 开启 `Cache-Control: immutable` + 长 `expires`，修复 JS/CSS Bug 后老访客可能持续读旧文件。
+1. **`immutable` 长缓存取舍**：为省流量/CPU 默认对静态资源使用 `expires 7d; immutable`。因文件名不带哈希，若极少场景下需要老访客立即拉取新版 JS/CSS，可在 `index.html` 加 `?v=` 版本号或临时改用 `expires 1h; must-revalidate`。
 2. **Cloudflare `_acme-challenge` CNAME 冲突**：根域如已绑定阿里云 ESA 的 `CNAME _acme-challenge.<ROOT_DOMAIN>`，切勿直接签发 `*.<ROOT_DOMAIN>`，应先确认或改用第 3 节模板 B。
 3. **大陆 VPS 拉取 GitHub 慢或被 RST**：建议在控制端用 `gh` 拉取后通过 SSH `tar` 管道同步，不依赖 VPS 直接 `git clone`。
 4. **Alpine 默认未启用 `crond`**：部署 `acme.sh` 后务必执行 `rc-update add crond default && rc-service crond start`，否则证书不会自动续签。
