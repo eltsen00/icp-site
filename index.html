@@ -75,14 +75,14 @@
             <h2>随笔札记</h2>
           </div>
           <div class="filter-group" role="tablist" aria-label="按分类筛选随笔">
-            <button class="filter-btn is-active" type="button" data-category="全部" role="tab" aria-selected="true">全部</button>
-            <button class="filter-btn" type="button" data-category="步履" role="tab" aria-selected="false">步履</button>
-            <button class="filter-btn" type="button" data-category="阅读" role="tab" aria-selected="false">阅读</button>
-            <button class="filter-btn" type="button" data-category="日常" role="tab" aria-selected="false">日常</button>
+            <button class="filter-btn is-active" type="button" id="notes-tab-all" data-category="全部" role="tab" aria-selected="true" aria-controls="notes-grid" tabindex="0">全部</button>
+            <button class="filter-btn" type="button" id="notes-tab-steps" data-category="步履" role="tab" aria-selected="false" aria-controls="notes-grid" tabindex="-1">步履</button>
+            <button class="filter-btn" type="button" id="notes-tab-reading" data-category="阅读" role="tab" aria-selected="false" aria-controls="notes-grid" tabindex="-1">阅读</button>
+            <button class="filter-btn" type="button" id="notes-tab-daily" data-category="日常" role="tab" aria-selected="false" aria-controls="notes-grid" tabindex="-1">日常</button>
           </div>
         </div>
 
-        <div class="notes-grid" id="notes-grid" aria-live="polite"></div>
+        <div class="notes-grid" id="notes-grid" role="tabpanel" tabindex="0" aria-labelledby="notes-tab-all" aria-live="polite"></div>
       </div>
     </section>
 
@@ -287,7 +287,7 @@
               <button class="btn btn-primary" type="button" id="timer-toggle">开始</button>
               <button class="btn btn-secondary" type="button" id="timer-reset">重置</button>
             </div>
-            <p class="timer-status" id="timer-status">就绪 · 倒计时仅在当前标签页运行</p>
+            <p class="timer-status" id="timer-status">就绪 · 切到后台也会按真实时间计时</p>
           </article>
         </div>
       </div>

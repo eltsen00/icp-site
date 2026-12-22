@@ -160,15 +160,35 @@
     });
   }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
-      renderNotes(btn.dataset.category || '全部');
+  function selectFilter(btn, focusTab) {
+    filterBtns.forEach((b) => {
+      const isSelected = b === btn;
+      b.classList.toggle('is-active', isSelected);
+      b.setAttribute('aria-selected', String(isSelected));
+      b.tabIndex = isSelected ? 0 : -1;
+    });
+    if (notesGrid && btn.id) notesGrid.setAttribute('aria-labelledby', btn.id);
+    renderNotes(btn.dataset.category || '全部');
+    if (focusTab) btn.focus();
+  }
+
+  filterBtns.forEach((btn, index) => {
+    btn.addEventListener('click', () => selectFilter(btn, false));
+    btn.addEventListener('keydown', (event) => {
+      let nextIndex = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        nextIndex = (index + 1) % filterBtns.length;
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        nextIndex = (index - 1 + filterBtns.length) % filterBtns.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = filterBtns.length - 1;
+      }
+      if (nextIndex !== null) {
+        event.preventDefault();
+        selectFilter(filterBtns[nextIndex], true);
+      }
     });
   });
 
@@ -321,6 +341,7 @@
   let selectedSeconds = 25 * 60;
   let remainingSeconds = selectedSeconds;
   let timerId = null;
+  let timerEndsAt = null;
 
   function formatTime(sec) {
     const m = Math.floor(sec / 60);
@@ -332,19 +353,39 @@
     if (timerDisplay) timerDisplay.textContent = formatTime(remainingSeconds);
   }
 
+  // Derive the remaining time from a target timestamp instead of counting
+  // interval ticks: browsers throttle timers in background tabs, which
+  // would otherwise make the countdown run slow.
+  function syncRemainingSeconds() {
+    if (timerEndsAt !== null) {
+      remainingSeconds = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000));
+    }
+    return remainingSeconds;
+  }
+
   function stopTimer() {
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
     }
+    timerEndsAt = null;
     if (timerToggle) timerToggle.textContent = '开始';
+  }
+
+  function tickTimer() {
+    syncRemainingSeconds();
+    renderTimer();
+    if (remainingSeconds <= 0) {
+      stopTimer();
+      if (timerStatus) timerStatus.textContent = '本轮计时已结束，起身活动一下吧。';
+    }
   }
 
   function resetTimer() {
     stopTimer();
     remainingSeconds = selectedSeconds;
     renderTimer();
-    if (timerStatus) timerStatus.textContent = '就绪 · 倒计时仅在当前标签页运行';
+    if (timerStatus) timerStatus.textContent = '就绪 · 切到后台也会按真实时间计时';
   }
 
   presetBtns.forEach((btn) => {
@@ -360,7 +401,9 @@
   if (timerToggle) {
     timerToggle.addEventListener('click', () => {
       if (timerId !== null) {
+        syncRemainingSeconds();
         stopTimer();
+        renderTimer();
         if (timerStatus) timerStatus.textContent = '已暂停';
         return;
       }
@@ -369,19 +412,14 @@
       }
       timerToggle.textContent = '暂停';
       if (timerStatus) timerStatus.textContent = '计时进行中…';
-      timerId = window.setInterval(() => {
-        remainingSeconds -= 1;
-        if (remainingSeconds <= 0) {
-          remainingSeconds = 0;
-          renderTimer();
-          stopTimer();
-          if (timerStatus) timerStatus.textContent = '本轮计时已结束，起身活动一下吧。';
-          return;
-        }
-        renderTimer();
-      }, 1000);
+      timerEndsAt = Date.now() + remainingSeconds * 1000;
+      timerId = window.setInterval(tickTimer, 250);
     });
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && timerId !== null) tickTimer();
+  });
 
   if (timerReset) timerReset.addEventListener('click', resetTimer);
   renderTimer();
